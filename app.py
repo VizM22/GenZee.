@@ -9,7 +9,7 @@ from urllib.parse import quote
 
 from flask import Flask, abort, render_template, request
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder=".", static_folder=".", static_url_path="/static")
 
 # ----------------------------------------------------------------------------
 # 1. YOUR BUSINESS DETAILS  (replace the placeholders)
