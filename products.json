@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "korean-glow-serum",
+    "name": "Glow Serum 30 ml",
+    "category": "Beauty",
+    "origin": "South Korea",
+    "price_pkr": 3200,
+    "featured": true,
+    "image": "",
+    "description": "SAMPLE PRODUCT. Lightweight daily serum. Replace this text with your real product details."
+  },
+  {
+    "slug": "turkish-rose-cream",
+    "name": "Rose Hand Cream",
+    "category": "Beauty",
+    "origin": "Turkey",
+    "price_pkr": 1450,
+    "featured": true,
+    "image": "",
+    "description": "SAMPLE PRODUCT. Replace with your real description, size and ingredients."
+  },
+  {
+    "slug": "japanese-sheet-masks",
+    "name": "Sheet Mask Set (10 pcs)",
+    "category": "Beauty",
+    "origin": "Japan",
+    "price_pkr": 2400,
+    "featured": true,
+    "image": "",
+    "description": "SAMPLE PRODUCT. Replace with your real description."
+  },
+  {
+    "slug": "minimal-quartz-watch",
+    "name": "Minimal Quartz Watch",
+    "category": "Watches",
+    "origin": "Japan",
+    "price_pkr": 8900,
+    "featured": true,
+    "image": "",
+    "description": "SAMPLE PRODUCT. Replace with your real description, strap size and warranty."
+  },
+  {
+    "slug": "steel-sport-watch",
+    "name": "Steel Sport Watch",
+    "category": "Watches",
+    "origin": "UAE",
+    "price_pkr": 12500,
+    "featured": true,
+    "image": "",
+    "description": "SAMPLE PRODUCT. Replace with your real description."
+  },
+  {
+    "slug": "insulated-steel-bottle",
+    "name": "Insulated Steel Bottle 750 ml",
+    "category": "Home",
+    "origin": "China",
+    "price_pkr": 2800,
+    "featured": true,
+    "image": "",
+    "description": "SAMPLE PRODUCT. Keeps drinks hot or cold. Replace with your real details."
+  },
+  {
+    "slug": "ceramic-knife-set",
+    "name": "Ceramic Knife Set",
+    "category": "Home",
+    "origin": "Japan",
+    "price_pkr": 5600,
+    "featured": false,
+    "image": "",
+    "description": "SAMPLE PRODUCT. Replace with your real description."
+  },
+  {
+    "slug": "led-desk-lamp",
+    "name": "LED Desk Lamp",
+    "category": "Home",
+    "origin": "China",
+    "price_pkr": 3900,
+    "featured": false,
+    "image": "",
+    "description": "SAMPLE PRODUCT. Replace with your real description."
+  },
+  {
+    "slug": "wireless-earbuds",
+    "name": "Wireless Earbuds",
+    "category": "Gadgets",
+    "origin": "China",
+    "price_pkr": 6500,
+    "featured": true,
+    "image": "",
+    "description": "SAMPLE PRODUCT. Replace with your real description, battery life and warranty."
+  },
+  {
+    "slug": "magsafe-power-bank",
+    "name": "Slim Power Bank 10,000 mAh",
+    "category": "Gadgets",
+    "origin": "South Korea",
+    "price_pkr": 7200,
+    "featured": false,
+    "image": "",
+    "description": "SAMPLE PRODUCT. Replace with your real description."
+  },
+  {
+    "slug": "oversized-hoodie",
+    "name": "Oversized Hoodie",
+    "category": "Fashion",
+    "origin": "Turkey",
+    "price_pkr": 4800,
+    "featured": true,
+    "image": "",
+    "description": "SAMPLE PRODUCT. Replace with your real description, sizes and fabric."
+  },
+  {
+    "slug": "canvas-tote-bag",
+    "name": "Canvas Tote Bag",
+    "category": "Fashion",
+    "origin": "UAE",
+    "price_pkr": 2100,
+    "featured": false,
+    "image": "",
+    "description": "SAMPLE PRODUCT. Replace with your real description."
+  }
+]
