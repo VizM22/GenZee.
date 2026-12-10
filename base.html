@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ biz.full_name }}{% endblock %}</title>
+  <meta name="description" content="{% block desc %}Imported products from Korea, Japan, Turkey, UAE and China. Order on WhatsApp.{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-wa="{{ biz.whatsapp }}" data-biz="{{ biz.name }}">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="logo" href="{{ url_for('home') }}" aria-label="{{ biz.full_name }} home">Gen<span>Zee</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="{{ url_for('shop') }}">Shop</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('contact') }}">Contact</a>
+    </nav>
+    <button class="cart-btn" id="open-cart" type="button" aria-label="Open order list">
+      Order list <span class="count" id="cart-count">0</span>
+    </button>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="foot">
+    <div class="foot-grid">
+      <div>
+        <p class="logo">Gen<span>Zee</span></p>
+        <p class="muted">{{ biz.full_name }}<br>{{ biz.address }}</p>
+      </div>
+      <div>
+        <p class="foot-h">Browse</p>
+        <a href="{{ url_for('shop') }}">All products</a>
+        <a href="{{ url_for('about') }}">About us</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+      </div>
+      <div>
+        <p class="foot-h">Reach us</p>
+        <a href="{{ wa_link('Hello ' ~ biz.name) }}" target="_blank" rel="noopener">WhatsApp {{ biz.whatsapp_display }}</a>
+        <a href="https://instagram.com/{{ biz.instagram }}" target="_blank" rel="noopener">Instagram @{{ biz.instagram }}</a>
+        <a href="mailto:{{ biz.email }}">{{ biz.email }}</a>
+      </div>
+    </div>
+    <p class="copy">&copy; {{ biz.full_name }}</p>
+  </footer>
+
+  <!-- Order list drawer -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Order list" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Your order list</h2>
+      <button type="button" id="close-cart" class="icon-btn" aria-label="Close order list">Close</button>
+    </div>
+    <ul class="lines" id="lines"></ul>
+    <p class="empty" id="empty">Nothing here yet. Add products from the shop and send us the list on WhatsApp.</p>
+    <div class="drawer-foot" id="drawer-foot">
+      <p class="total"><span>Total</span><strong id="total">Rs 0</strong></p>
+      <label for="cust-name">Your name</label>
+      <input id="cust-name" type="text" autocomplete="name">
+      <label for="cust-addr">Delivery city and address</label>
+      <textarea id="cust-addr" rows="2" autocomplete="street-address"></textarea>
+      <button type="button" class="btn wa" id="send-order">Send order on WhatsApp</button>
+      <p class="fine">We reply on WhatsApp to confirm price, stock and delivery. You pay nothing on this site.</p>
+    </div>
+  </aside>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

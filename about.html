@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}About | {{ biz.full_name }}{% endblock %}
+
+{% block content %}
+<section class="wrap block prose">
+  <h1 class="page-h">About {{ biz.name }}</h1>
+  <p class="lead">{{ biz.full_name }} brings products from abroad to customers in {{ biz.city }} and across Pakistan.</p>
+  <p>EDIT THIS PAGE: write two or three short paragraphs about your business here. Good things to cover: when you started, where you source products from, and how you check what you sell. Keep it in your own words.</p>
+  <p>The text lives in <code>templates/about.html</code>.</p>
+  <p><a class="btn" href="{{ url_for('shop') }}">Browse the catalog</a></p>
+</section>
+{% endblock %}

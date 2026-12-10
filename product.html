@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_card.html" import card %}
+{% block title %}{{ p.name }} | {{ biz.full_name }}{% endblock %}
+{% block desc %}{{ p.name }}, imported from {{ p.origin }}. Order on WhatsApp.{% endblock %}
+
+{% block content %}
+<section class="wrap block detail">
+  <div class="tile big" style="--tint: {{ p.tint }}">
+    {% if p.image_url %}
+      <img src="{{ p.image_url }}" alt="{{ p.name }}">
+    {% else %}
+      <span class="initial" aria-hidden="true">{{ p.name[0] }}</span>
+    {% endif %}
+    <span class="origin">From {{ p.origin }}</span>
+  </div>
+  <div class="detail-info">
+    <p class="crumbs"><a href="{{ url_for('shop') }}">Shop</a> / <a href="{{ url_for('shop', category=p.category) }}">{{ p.category }}</a></p>
+    <h1>{{ p.name }}</h1>
+    <p class="price big-price">{{ p.price_pkr|pkr }}</p>
+    <p>{{ p.description }}</p>
+    <dl class="facts">
+      <div><dt>Made in</dt><dd>{{ p.origin }}</dd></div>
+      <div><dt>Category</dt><dd>{{ p.category }}</dd></div>
+    </dl>
+    <div class="hero-actions">
+      <button type="button" class="btn add-btn" data-id="{{ p.slug }}" data-name="{{ p.name }}" data-price="{{ p.price_pkr }}">Add to order</button>
+      <a class="btn ghost" target="_blank" rel="noopener" href="{{ wa_link('Hello ' ~ biz.name ~ ', I have a question about: ' ~ p.name) }}">Ask about this product</a>
+    </div>
+  </div>
+</section>
+
+{% if related %}
+<section class="wrap block">
+  <div class="block-head"><h2>More in {{ p.category }}</h2></div>
+  <div class="grid">{% for r in related %}{{ card(r) }}{% endfor %}</div>
+</section>
+{% endif %}
+{% endblock %}

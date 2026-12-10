@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Contact | {{ biz.full_name }}{% endblock %}
+
+{% block content %}
+<section class="wrap block">
+  <h1 class="page-h">Contact us</h1>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <h2>WhatsApp is fastest</h2>
+      <p>Send us a message and we usually reply within the day.</p>
+      <a class="btn wa" href="{{ wa_link('Hello ' ~ biz.name) }}" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+    <dl class="facts stacked">
+      <div><dt>WhatsApp</dt><dd>{{ biz.whatsapp_display }}</dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:{{ biz.email }}">{{ biz.email }}</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://instagram.com/{{ biz.instagram }}" target="_blank" rel="noopener">@{{ biz.instagram }}</a></dd></div>
+      <div><dt>Address</dt><dd>{{ biz.address }}</dd></div>
+      <div><dt>Hours</dt><dd>{{ biz.hours }}</dd></div>
+    </dl>
+  </div>
+</section>
+{% endblock %}

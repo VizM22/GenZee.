@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_card.html" import card %}
+{% block title %}Shop | {{ biz.full_name }}{% endblock %}
+
+{% block content %}
+<section class="wrap block">
+  <h1 class="page-h">{{ category or 'All products' }}</h1>
+
+  <form class="filters" method="get" action="{{ url_for('shop') }}">
+    <label class="sr" for="q">Search products</label>
+    <input id="q" name="q" type="search" value="{{ q }}" placeholder="Search by name or country">
+    <label class="sr" for="category">Category</label>
+    <select id="category" name="category">
+      <option value="">All categories</option>
+      {% for c in categories %}
+        <option value="{{ c }}" {{ 'selected' if c == category }}>{{ c }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn" type="submit">Search</button>
+  </form>
+
+  <p class="muted count-line">Showing {{ products|length }} of {{ total }} products</p>
+
+  {% if products %}
+    <div class="grid">
+      {% for p in products %}{{ card(p) }}{% endfor %}
+    </div>
+  {% else %}
+    <div class="none">
+      <h2>No products match your search</h2>
+      <p>Try a shorter word, or <a href="{{ url_for('shop') }}">clear the filters</a>. Looking for something specific? <a href="{{ wa_link('Hello ' ~ biz.name ~ ', do you have ' ~ q ~ '?') }}" target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% from "_card.html" import card %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <h1>Imports from around the world, at your door.</h1>
+    <p class="lead">Browse the {{ biz.name }} catalog, add what you like, and send your order on WhatsApp. We confirm price and delivery with you directly.</p>
+    <div class="hero-actions">
+      <a class="btn" href="{{ url_for('shop') }}">Shop products</a>
+      <a class="btn ghost" href="{{ wa_link('Hello ' ~ biz.name ~ ', I have a question.') }}" target="_blank" rel="noopener">Ask on WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="parcel" aria-hidden="true">
+    <div class="stamp">Imported</div>
+    <div class="parcel-top">
+      <span>{{ biz.full_name }}</span>
+      <span>Air parcel</span>
+    </div>
+    <div class="route">
+      <div><small>From</small><strong>Seoul</strong></div>
+      <div><small>From</small><strong>Tokyo</strong></div>
+      <div><small>From</small><strong>Istanbul</strong></div>
+      <div><small>From</small><strong>Dubai</strong></div>
+    </div>
+    <div class="parcel-to">
+      <small>To</small>
+      <strong>Your door, {{ biz.city }} and beyond</strong>
+    </div>
+    <div class="barcode"></div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <div class="block-head">
+    <h2>Shop by category</h2>
+    <a class="textlink" href="{{ url_for('shop') }}">See all products</a>
+  </div>
+  <div class="pills">
+    {% for c in categories %}
+      <a class="pill" href="{{ url_for('shop', category=c) }}">{{ c }}</a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap block">
+  <div class="block-head">
+    <h2>Popular right now</h2>
+  </div>
+  <div class="grid">
+    {% for p in featured %}{{ card(p) }}{% endfor %}
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>How ordering works</h2>
+    <ol class="steps">
+      <li><h3>Pick your products</h3><p>Add items to your order list. Every listing shows the country it comes from.</p></li>
+      <li><h3>Send the list on WhatsApp</h3><p>One tap sends your list, name and address to us as a message.</p></li>
+      <li><h3>Confirm and receive</h3><p>We confirm stock, price and delivery time, then ship to your address.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>Why shop with {{ biz.name }}</h2>
+  <div class="why">
+    <div><h3>Origin on every listing</h3><p>You always see where a product was made before you order.</p></div>
+    <div><h3>Price confirmed first</h3><p>Nothing is charged online. We agree the final price with you on WhatsApp.</p></div>
+    <div><h3>A real person replies</h3><p>Questions about sizes, stock or delivery go straight to our team.</p></div>
+  </div>
+</section>
+{% endblock %}
